@@ -1,0 +1,7 @@
+services:
+  tax-calc:
+   container_name: tax-calc
+   image: tax-calc:production
+   ports:
+    - 8100:80
+   restart: unless-stopped
