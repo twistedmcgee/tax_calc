@@ -155,6 +155,19 @@
           <input type="text" name="super_to_withhold" id="super_to_withhold"
             [ngModel]="calcResult.super_to_withhold | currency" disabled>
         </div>
+
+        <div role="cell"><b>Total amount to withhold</b></div>
+        <div role="cell">
+          <input type="text" name="total_to_withhold" id="total_to_withhold"
+            [ngModel]="(calcResult.super_to_withhold + calcResult.tax_to_withhold) | currency" disabled>
+        </div>
+
+        <div role="cell"><b>Balance remaining</b></div>
+        <div role="cell">
+          <input type="text" name="balance_remaining" id="balance_remaining"
+            [ngModel]="(calcResult.invoice_amount - calcResult.super_to_withhold - calcResult.tax_to_withhold) | currency"
+            disabled>
+        </div>
       </div>
     </form>
     }
